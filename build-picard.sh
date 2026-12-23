@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Picard.app from Picard.swift, installs it in ~/Applications and opens it.
+# Builds Picard.app from the files in Sources, installs it in ~/Applications and opens it.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -37,7 +37,7 @@ PLIST
 
 echo "Building..."
 if ! xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos13.0" \
-  Picard.swift -o "$APP/Contents/MacOS/Picard"; then
+  -wmo Sources/*.swift Sources/*/*.swift -o "$APP/Contents/MacOS/Picard"; then
   echo
   echo "BUILD FAILED: Picard was not updated, so any older version is still in place."
   echo "Copy the lines above that say 'error:' to get them fixed."
